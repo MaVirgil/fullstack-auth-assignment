@@ -1,5 +1,5 @@
-import { writable } from "svelte/store";
-import authFetch from "../util/authFetch.js";
+import { writable } from 'svelte/store';
+import authFetch from '../util/authFetch.js';
 
 function authStore() {
   const { subscribe, set, update } = writable({ loading: true, user: null });
@@ -10,7 +10,7 @@ function authStore() {
       const result = await authFetch.fetchCurrentUser();
 
       if (result.error) {
-        set({ loading: false, user: null })
+        set({ loading: false, user: null });
         return result.error;
       }
 
@@ -31,11 +31,13 @@ function authStore() {
 
       return null;
     },
-    clear: () => {
+    logout: async () => {
+      const result = await authFetch.logout();
 
-    }
-  }
+      console.log('logged out');
+      set({ loading: false, user: null });
+    },
+  };
 }
 
 export const auth = authStore();
-

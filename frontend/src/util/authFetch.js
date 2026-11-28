@@ -11,6 +11,16 @@ async function login(email, password) {
   return result;
 }
 
+async function logout() {
+  const response = await fetch('/api/auth/logout', {
+    method: 'POST',
+    credentials: 'include',
+  });
+
+  const result = await response.json();
+  return result;
+}
+
 async function fetchCurrentUser() {
   const response = await fetch('/api/auth/me', {
     credentials: 'include',
@@ -22,5 +32,6 @@ async function fetchCurrentUser() {
 
 export default {
   login,
+  logout,
   fetchCurrentUser,
 }
