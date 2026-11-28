@@ -28,6 +28,12 @@ router.post('/api/auth/login', async (req, res) => {
   });
 });
 
+router.post('/api/auth/logout', (req, res) => {
+  req.session.destroy();
+  res.clearCookie('connect.sid');
+  res.send({ data: 'logged out' });
+});
+
 router.post('/api/auth/register', async (req, res) => {
   const newUser = {};
 
