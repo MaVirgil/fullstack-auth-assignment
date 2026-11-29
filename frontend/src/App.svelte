@@ -26,7 +26,7 @@
     <HealthCheckPage />
   </Route>
 
-  <ProtectedRoute path="/protected" RedirectTo="/login">
+  <ProtectedRoute path="/protected" redirectTo="/login">
     <h2>Protected route!</h2>
   </ProtectedRoute>
 </Router>
