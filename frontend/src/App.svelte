@@ -5,6 +5,8 @@
   import LoginPage from './pages/loginPage/LoginPage.svelte';
   import HealthCheckPage from './pages/healthCheck/HealthCheckPage.svelte';
   import { auth } from './stores/authStore.js';
+  import FrontPage from './pages/frontPage/FrontPage.svelte';
+  import Redirect from './components/Redirect.svelte';
 
   onMount(() => {
     auth.init();
@@ -13,12 +15,18 @@
 
 <Router>
   <Route path="/">
+    <FrontPage />
+  </Route>
+
+  <Route path="/login">
     <LoginPage />
   </Route>
+
   <Route path="/test">
     <HealthCheckPage />
   </Route>
-  <ProtectedRoute path="/protected">
+
+  <ProtectedRoute path="/protected" RedirectTo="/login">
     <h2>Protected route!</h2>
   </ProtectedRoute>
 </Router>
