@@ -13,6 +13,7 @@ async function register(user) {
   const created = userService.add({
     email: user.email,
     firstName: user.firstName,
+    lastName: user.lastName,
     passwordHash,
   });
 
@@ -66,8 +67,15 @@ function validateRegister(user) {
 
   if (!user.firstName) {
     validationErrors.push({
-      error: 'name_invalid',
+      error: 'first_name_invalid',
       description: 'first name must not be empty',
+    });
+  }
+
+  if (!user.lastName) {
+    validationErrors.push({
+      error: 'last_name_invalid',
+      description: 'last name must not be empty',
     });
   }
 

@@ -1,4 +1,5 @@
 <script>
+  import { Link } from 'svelte-routing';
   import Navbar from '../../components/Navbar.svelte';
   import LoginForm from './components/LoginForm.svelte';
   import { auth } from '../../stores/authStore.js';
@@ -24,10 +25,12 @@
 </script>
 
 <Navbar />
-<h1>Log in page</h1>
-<h2>Auth loading: {$auth.loading}</h2>
+<h1>Log in</h1>
 <div class="login-form-container">
   <LoginForm onSubmit={handleLoginFormSubmit} disabled={loginLoading}/>
+</div>
+<div class="signup-cta">
+  <p>No user? <Link to='/register'>Register here</Link></p>
 </div>
 
 <style>
@@ -36,5 +39,8 @@
     margin-inline: auto;
     display: flex;
     flex-direction: column;
+  }
+  .signup-cta {
+    margin-top: 1em;
   }
 </style>

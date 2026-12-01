@@ -40,6 +40,7 @@ router.post('/api/auth/register', async (req, res) => {
   newUser.email = req.body.email;
   newUser.password = req.body.password;
   newUser.firstName = req.body.firstName;
+  newUser.lastName = req.body.lastName;
 
   const { user, error } = await authService.register(newUser);
 
