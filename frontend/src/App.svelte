@@ -5,7 +5,7 @@
   import ProtectedRoute from './components/ProtectedRoute.svelte';
   import LoginPage from './pages/loginPage/LoginPage.svelte';
   import HealthCheckPage from './pages/healthCheck/HealthCheckPage.svelte';
-  import FrontPage from './pages/frontPage/FrontPage.svelte';
+  import UserPage from './pages/userPage/UserPage.svelte';
   import RegisterPage from './pages/registerPage/RegisterPage.svelte';
 
   onMount(() => {
@@ -17,7 +17,7 @@
 
 <Router {url}>
   <ProtectedRoute path="/" redirectTo="/login">
-    <FrontPage />
+    <UserPage />
   </ProtectedRoute>
 
   <Route path='/login'>
