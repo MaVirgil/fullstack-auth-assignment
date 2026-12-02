@@ -27,7 +27,7 @@
 <Navbar />
 <h1>Log in</h1>
 <div class="login-form-container">
-  <LoginForm onSubmit={handleLoginFormSubmit} disabled={loginLoading}/>
+  <LoginForm onSubmit={handleLoginFormSubmit} disabled={loginLoading} errors={authErrors}/>
 </div>
 <div class="signup-cta">
   <p>No user? <Link to='/register'>Register here</Link></p>

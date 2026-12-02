@@ -1,12 +1,12 @@
 <script>
   import Form from "../../../components/Form.svelte";
 
-  const { onSubmit, disabled = false } = $props();  
+  const { onSubmit, disabled = false, errors} = $props();  
   let email = $state(undefined);
   let password = $state(undefined);
 </script>
 
-<Form onSubmit={onSubmit} {disabled}>
+<Form onSubmit={onSubmit} {disabled} {errors}>
   <div class="input-container">
     <label for="email-input">Email</label>
     <input

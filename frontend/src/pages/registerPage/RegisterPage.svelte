@@ -3,6 +3,8 @@
   import authFetch from "../../util/authFetch.js";
   import RegisterForm from "./components/RegisterForm.svelte";
 
+  let registerErrors = $state(undefined);
+
   async function handleRegisterFormSubmit(formData) {
     const email = formData.get('email').trim();
     const firstName = formData.get('firstName').trim();
@@ -17,11 +19,17 @@
     );
 
     if (error) {
-      console.log('error:', error);
+      registerErrors = error;
       return;
     }
 
     const result = await authFetch.register(email, password, firstName, lastName);
+
+    if (result.error) {
+      registerErrors = result.error;
+      return;
+    }
+
     console.log('registered:', result);
     navigate('/login');
   }
@@ -45,7 +53,7 @@
 
 <h1>Register</h1>
 <div class="register-form-container">
-  <RegisterForm onSubmit={handleRegisterFormSubmit}/>
+  <RegisterForm onSubmit={handleRegisterFormSubmit} errors={registerErrors}/>
 </div>
 
 <style>
