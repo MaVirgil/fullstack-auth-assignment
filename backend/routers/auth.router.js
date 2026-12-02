@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { StatusCodes } from 'http-status-codes';
 import authService from '../service/auth.service.js';
 import userService from '../service/user.service.js';
+import resend from '../lib/resend.js';
 
 const router = Router();
 
@@ -53,6 +54,7 @@ router.post('/api/auth/register', async (req, res) => {
 
   const publicUser = userService.toPublicUser(user);
 
+  resend.sendConfirmation(publicUser.email, publicUser.firstName);
   res.send({
     data: {
       created: publicUser,
