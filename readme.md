@@ -26,7 +26,7 @@ The backend uses in-memory session-based authentication to manage user sessions.
 On the frontend auth is handled by [``authStore.js``](/frontend/src/stores/authStore.js), which handles synchronizing the user's state with the backend. subscribing to the store grants access to the ``auth`` object which contains the ``user`` object with data about the currently logged in user (is ``null`` if no user is logged in), and a boolean ``loading`` that tells the consumer whether the session state is currently being verified on the backend (authorization decisions should not be made while this value is ``true``). The ``auth`` object also has the functions ``login()``, ``logout()`` and ``init()`` (called onMount in ``App.svelte`` to verify session cookie on the backend).
 
 Seperate ``loading`` and ``user`` values can be derived from the auth store and used like so:
-```JS
+```svelte
 <script>
   import { auth } from "../../stores/authStore.js";
 
@@ -45,7 +45,7 @@ Seperate ``loading`` and ``user`` values can be derived from the auth store and 
 
 ### Protected routes
 Routes that are only meant to be visited by users with an active session can be defined using the [``ProtectedRoute``](/frontend/src/components/ProtectedRoute.svelte) component. The component wraps a [svelte-routing](https://www.npmjs.com/package/svelte-routing) ``Route`` component and takes two props along with ``children``:
-```JS
+```svelte
 <ProtectedRoute path="/" redirectTo="/login">
   <UserPage />
 </ProtectedRoute>
