@@ -13,28 +13,25 @@
     auth.init();
   });
 
-  const url = "";
+  const url = '';
 </script>
 
-<Toaster position='top-right' theme='dark' closeButton richColors/>
+<Toaster position="top-right" theme="dark" closeButton richColors />
+
 <Router {url}>
   <ProtectedRoute path="/" redirectTo="/login">
     <UserPage />
   </ProtectedRoute>
 
-  <Route path='/login'>
+  <Route path="/login">
     <LoginPage />
   </Route>
 
-  <Route path='/register'>
+  <Route path="/register">
     <RegisterPage />
   </Route>
 
-  <Route path='/test'>
+  <Route path="/test">
     <HealthCheckPage />
   </Route>
-
-  <ProtectedRoute path='/protected' redirectTo='/login'>
-    <h2>Protected route!</h2>
-  </ProtectedRoute>
 </Router>
