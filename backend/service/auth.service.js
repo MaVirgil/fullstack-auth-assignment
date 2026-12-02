@@ -2,7 +2,7 @@ import encryption from '../lib/encryption.js';
 import userService from '../service/user.service.js';
 
 async function register(user) {
-  const validationErrors = validateRegister(user);
+  const validationErrors = await validateRegister(user);
 
   if (validationErrors.length > 0) {
     return { created: null, error: validationErrors };
@@ -10,7 +10,7 @@ async function register(user) {
 
   const passwordHash = await encryption.hashPassword(user.password);
 
-  const created = userService.add({
+  const created = await userService.add({
     email: user.email,
     firstName: user.firstName,
     lastName: user.lastName,
@@ -21,7 +21,7 @@ async function register(user) {
 }
 
 async function login(email, password) {
-  const target = userService.getByEmail(email);
+  const target = await userService.getByEmail(email);
   const targetPasswordHash = target?.passwordHash || '';
 
   const validationErrors = await validateLogin(
@@ -37,14 +37,14 @@ async function login(email, password) {
   return { user: target, error: null };
 }
 
-function validateRegister(user) {
+async function validateRegister(user) {
   const validationErrors = [];
 
   if (!user) {
     throw new Error('register(): must provide user object as argument');
   }
 
-  if (userService.getByEmail(user.email)) {
+  if (await userService.getByEmail(user.email)) {
     validationErrors.push({
       error: 'email_taken',
       description: 'email already taken',

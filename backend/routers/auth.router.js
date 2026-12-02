@@ -55,6 +55,7 @@ router.post('/api/auth/register', async (req, res) => {
   const publicUser = userService.toPublicUser(user);
 
   resend.sendConfirmation(publicUser.email, publicUser.firstName);
+  
   res.send({
     data: {
       created: publicUser,
@@ -62,7 +63,7 @@ router.post('/api/auth/register', async (req, res) => {
   });
 });
 
-router.get('/api/auth/me', (req, res) => {
+router.get('/api/auth/me', async (req, res) => {
   const userId = req.session.userId;
 
   if (!userId) {
@@ -77,7 +78,7 @@ router.get('/api/auth/me', (req, res) => {
     });
   }
 
-  const user = userService.getById(userId);
+  const user = await userService.getById(userId);
 
   if (!user) {
     req.session.destroy();

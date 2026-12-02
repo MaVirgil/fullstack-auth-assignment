@@ -1,25 +1,21 @@
-import users from '../repository/users.js';
+import users from '../database/user.repository.js';
 
-function add(user) {
-  const inserted = users.add(user);
+async function add(user) {
+  const inserted = await users.add(user);
 
   return inserted;
 }
 
-function getByEmail(email) {
-  return users.getByEmail(email);
+async function getByEmail(email) {
+  return await users.getByEmail(email);
 }
 
-function getById(id) {
-  return users.getById(id);
+async function getById(id) {
+  return await users.getById(id);
 }
 
 function toPublicUser(user) {
-  const publicUser = {
-    id: user.id,
-    email: user.email,
-    firstName: user.firstName || 'no-name' // TODO: remove fallback once all users have a name 
-  }
+  const { passwordHash: _passwordHash, ...publicUser} = user;
 
   return publicUser;
 }
