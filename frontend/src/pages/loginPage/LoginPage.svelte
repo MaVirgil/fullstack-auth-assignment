@@ -1,6 +1,5 @@
 <script>
   import { Link, navigate } from 'svelte-routing';
-  import Navbar from '../../components/Navbar.svelte';
   import LoginForm from './components/LoginForm.svelte';
   import { auth } from '../../stores/authStore.js';
   import { toast } from 'svelte-sonner'
@@ -30,13 +29,15 @@
   }
 </script>
 
-<Navbar />
 <h1>Log in</h1>
 <div class="login-form-container">
   <LoginForm onSubmit={handleLoginFormSubmit} disabled={loginLoading} errors={authErrors}/>
 </div>
-<div class="signup-cta">
+<div class="link-container">
   <p>No user? <Link to='/register'>Register here</Link></p>
+</div>
+<div class="link-container">
+  <p>Try accessing the protected route on <Link to='/protected'>/protected</Link> without a user!</p>
 </div>
 
 <style>
@@ -46,7 +47,7 @@
     display: flex;
     flex-direction: column;
   }
-  .signup-cta {
+  .link-container {
     margin-top: 1em;
   }
 </style>

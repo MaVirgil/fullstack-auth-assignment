@@ -1,5 +1,5 @@
 <script>
-  import { navigate } from "svelte-routing";
+  import { Link, navigate } from "svelte-routing";
   import authFetch from "../../util/authFetch.js";
   import RegisterForm from "./components/RegisterForm.svelte";
   import { toast } from 'svelte-sonner';
@@ -66,6 +66,10 @@
     errors={registerErrors}
     disabled={registerLoading}
   />
+
+</div>
+<div class="back-container">
+  <Link to='/login'>Back to Login</Link>
 </div>
 
 <style>
@@ -74,5 +78,8 @@
     margin-inline: auto;
     display: flex;
     flex-direction: column;
+  }
+  .back-container {
+    margin-top: 1em;
   }
 </style>
