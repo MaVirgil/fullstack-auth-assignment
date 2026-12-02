@@ -4,6 +4,8 @@ import authService from '../service/auth.service.js';
 import userService from '../service/user.service.js';
 import resend from '../lib/resend.js';
 
+const DISABLE_EMAIL = process.env.DISABLE_EMAIL ?? false;
+
 const router = Router();
 
 router.post('/api/auth/login', async (req, res) => {
@@ -54,7 +56,10 @@ router.post('/api/auth/register', async (req, res) => {
 
   const publicUser = userService.toPublicUser(user);
 
-  resend.sendConfirmation(publicUser.email, publicUser.firstName);
+  if (!DISABLE_EMAIL) {
+    console.log('sending email...');
+    resend.sendConfirmation(publicUser.email, publicUser.firstName);
+  }
   
   res.send({
     data: {
