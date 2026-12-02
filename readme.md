@@ -20,7 +20,7 @@ When running the whole system, using ``npm install`` at the root level installs 
 ## Auth
 
 ### Backend
-The backend uses in-memory session-based authentication to manage user sessions. An active session stores the user's id, which can be used for authorization and lookups in the database. User passwords are hashed and salted with bcrypt.
+The backend uses in-memory session-based authentication to manage user sessions. An active session stores the user's id, which can be used for authorization and lookups in the SQLite database. User passwords are hashed and salted with bcrypt.
 
 ### Frontend
 On the frontend auth is handled by [``authStore.js``](/frontend/src/stores/authStore.js), which handles synchronizing the user's state with the backend. subscribing to the store grants access to the ``auth`` object which contains the ``user`` object with data about the currently logged in user (is ``null`` if no user is logged in), and a boolean ``loading`` that tells the consumer whether the session state is currently being verified on the backend (authorization decisions should not be made while this value is ``true``). The ``auth`` object also has the functions ``login()``, ``logout()`` and ``init()`` (called onMount in ``App.svelte`` to verify session cookie on the backend).
