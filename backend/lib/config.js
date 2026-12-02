@@ -1,3 +1,4 @@
+// REBUILD_DATABASE should never be allowed to be true in production
 const MODE = process.env.MODE || 'dev';
 const REBUILD_DATABASE = MODE === 'dev' && process.env.REBUILD_DATABASE === 'true';
 
