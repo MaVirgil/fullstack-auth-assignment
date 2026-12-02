@@ -39,7 +39,6 @@
 
     registerLoading = false;
     toast.success('User registered!', { id: toastId });
-    console.log('registered:', result);
     navigate('/login');
   }
 

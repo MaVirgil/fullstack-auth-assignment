@@ -4,7 +4,6 @@
   const { to } = $props();
 
   onMount(() => {
-    console.log('redirecting...');
     navigate(to, { replace: true });
   });
 

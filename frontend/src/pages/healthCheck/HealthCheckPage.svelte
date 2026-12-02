@@ -8,8 +8,6 @@
     const response = await fetch('/api/health');
     const result = await response.json();
 
-    console.log(result);
-
     health = result.data;
   }
 

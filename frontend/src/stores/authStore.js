@@ -15,7 +15,6 @@ function authStore() {
       }
 
       const user = result.data.user;
-      console.log('logged in with email:', user.email);
       set({ loading: false, user });
     },
     login: async (email, password) => {
@@ -26,7 +25,6 @@ function authStore() {
       }
 
       const user = result.data.user;
-      console.log('logged in with email:', user.email);
       set({ loading: false, user });
 
       return null;
@@ -34,7 +32,6 @@ function authStore() {
     logout: async () => {
       const result = await authFetch.logout();
 
-      console.log('logged out');
       set({ loading: false, user: null });
     },
   };
