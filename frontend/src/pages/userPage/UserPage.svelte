@@ -1,9 +1,12 @@
 <script>
   import Navbar from "../../components/Navbar.svelte";
+  import { toast } from 'svelte-sonner';
   import { auth } from "../../stores/authStore.js";
 
   async function handleLogout() {
+    const toastId = toast.loading('Loggin you out...');
     await auth.logout();
+    toast.success('Logged out!', { id: toastId });
   }
 
   async function handleResetPassword() {

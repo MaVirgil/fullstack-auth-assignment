@@ -29,7 +29,7 @@
       bind:value={password}
     />
   </div>
-  <button>Submit</button>
+  <button>{disabled ? 'Logging in...' : 'Log in'}</button>
 </Form>
 
 <style>

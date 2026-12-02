@@ -63,7 +63,7 @@
       bind:value={passwordRepeated}
     />
   </div>
-  <button>Submit</button>
+  <button>{disabled ? 'Registering...' : 'Register'}</button>
 </Form>
 
 <style>

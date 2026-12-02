@@ -3,6 +3,7 @@
   import Navbar from '../../components/Navbar.svelte';
   import LoginForm from './components/LoginForm.svelte';
   import { auth } from '../../stores/authStore.js';
+  import { toast } from 'svelte-sonner'
 
   let loginLoading = $state(false);
   let authErrors = $state([]);
@@ -12,14 +13,18 @@
     const emailInput = formData.get('email');
     const passwordInput = formData.get('password');
     
+    const toastId = toast.loading('Loggin in...');
+
     const error = await auth.login(emailInput, passwordInput);
 
     if (error) {
+      toast.error('Couldn\'t log in', { id: toastId });
       authErrors = error;
       loginLoading = false;
       return;
     }
 
+    toast.success('Logged in', { id: toastId });
     loginLoading = false;
     navigate('/');
   }

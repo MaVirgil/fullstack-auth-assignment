@@ -2,23 +2,28 @@
   import { navigate } from "svelte-routing";
   import authFetch from "../../util/authFetch.js";
   import RegisterForm from "./components/RegisterForm.svelte";
+  import { toast } from 'svelte-sonner';
 
   let registerErrors = $state(undefined);
+  let registerLoading = $state(false);
 
   async function handleRegisterFormSubmit(formData) {
+    registerLoading = true;
+    const toastId = toast.loading('Registering...');
+
     const email = formData.get('email').trim();
     const firstName = formData.get('firstName').trim();
     const lastName = formData.get('lastName').trim();
     const password = formData.get('password').trim();
     const passwordRepeated = formData.get('passwordRepeated').trim();
 
-    console.log(`${email}, ${firstName}, ${lastName}, ${password}, ${passwordRepeated}`);
-
     const error = validateInput(
       email, firstName, lastName, password, passwordRepeated
     );
 
     if (error) {
+      registerLoading = false;
+      toast.error('Could not register', { id: toastId });
       registerErrors = error;
       return;
     }
@@ -26,10 +31,14 @@
     const result = await authFetch.register(email, password, firstName, lastName);
 
     if (result.error) {
+      registerLoading = false;
+      toast.error('Could not register', { id: toastId });
       registerErrors = result.error;
       return;
     }
 
+    registerLoading = false;
+    toast.success('User registered!', { id: toastId });
     console.log('registered:', result);
     navigate('/login');
   }
@@ -53,7 +62,11 @@
 
 <h1>Register</h1>
 <div class="register-form-container">
-  <RegisterForm onSubmit={handleRegisterFormSubmit} errors={registerErrors}/>
+  <RegisterForm
+    onSubmit={handleRegisterFormSubmit}
+    errors={registerErrors}
+    disabled={registerLoading}
+  />
 </div>
 
 <style>
