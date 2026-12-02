@@ -1,5 +1,6 @@
 import { writable } from 'svelte/store';
 import authFetch from '../util/authFetch.js';
+import { toast } from 'svelte-sonner';
 
 function authStore() {
   const { subscribe, set, update } = writable({ loading: true, user: null });
@@ -7,7 +8,13 @@ function authStore() {
   return {
     subscribe,
     init: async () => {
-      const result = await authFetch.fetchCurrentUser();
+      const { result, error } = await authFetch.fetchCurrentUser();
+
+      if (error) {
+        set({ loading: false, user: null });
+        toast.warning('Could not fetch current session...');
+        return null;
+      }
 
       if (result.error) {
         set({ loading: false, user: null });
@@ -18,19 +25,25 @@ function authStore() {
       set({ loading: false, user });
     },
     login: async (email, password) => {
-      const result = await authFetch.login(email, password);
+      const { result, error } = await authFetch.login(email, password);
 
-      if (result.error) {
-        return result.error;
+      if (error) {
+        return { result: null, error };
       }
 
-      const user = result.data.user;
-      set({ loading: false, user });
+      if (!result.error) {
+        const user = result.data.user;
+        set({ loading: false, user });
+      }
 
-      return null;
+      return { result, error: null};
     },
     logout: async () => {
-      const result = await authFetch.logout();
+      const { result, error } = await authFetch.logout();
+
+      if (error) {
+        return error;
+      }
 
       set({ loading: false, user: null });
     },

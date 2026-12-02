@@ -17,19 +17,25 @@
     const password = formData.get('password').trim();
     const passwordRepeated = formData.get('passwordRepeated').trim();
 
-    const error = validateInput(
+    const validationErrors = validateInput(
       email, firstName, lastName, password, passwordRepeated
     );
 
-    if (error) {
+    if (validationErrors) {
       registerLoading = false;
       toast.error('Could not register', { id: toastId });
-      registerErrors = error;
+      registerErrors = validationErrors;
       return;
     }
 
-    const result = await authFetch.register(email, password, firstName, lastName);
+    const {result, error } = await authFetch.register(email, password, firstName, lastName);
 
+    if (error) {
+      registerLoading = false;
+      toast.error('Something went wrong, please try again later', { id: toastId });
+      return;
+    }
+    
     if (result.error) {
       registerLoading = false;
       toast.error('Could not register', { id: toastId });

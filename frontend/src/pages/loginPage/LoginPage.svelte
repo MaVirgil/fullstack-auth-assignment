@@ -14,11 +14,18 @@
     
     const toastId = toast.loading('Loggin in...');
 
-    const error = await auth.login(emailInput, passwordInput);
+    const { result, error } = await auth.login(emailInput, passwordInput);
 
     if (error) {
+      console.log('Error when logging in:', error);
+      toast.error('Something went wrong, please try again later', { id: toastId });
+      loginLoading = false;
+      return;
+    }
+
+    if (result.error) {
       toast.error('Couldn\'t log in', { id: toastId });
-      authErrors = error;
+      authErrors = result.error;
       loginLoading = false;
       return;
     }
