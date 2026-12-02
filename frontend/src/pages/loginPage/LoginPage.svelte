@@ -1,5 +1,5 @@
 <script>
-  import { Link } from 'svelte-routing';
+  import { Link, navigate } from 'svelte-routing';
   import Navbar from '../../components/Navbar.svelte';
   import LoginForm from './components/LoginForm.svelte';
   import { auth } from '../../stores/authStore.js';
@@ -21,6 +21,7 @@
     }
 
     loginLoading = false;
+    navigate('/');
   }
 </script>
 
