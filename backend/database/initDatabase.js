@@ -1,12 +1,15 @@
 import db from './sqliteConnection.js';
+import config from '../lib/config.js';
+import encryption from '../lib/encryption.js';
 
-const rebuild = process.argv.includes('--rebuild');
+const REBUILD = config.REBUILD_DATABASE;
+const TEST_USER_EMAIL = config.TEST_USER_EMAIL;
+const TEST_USER_PASSWORD = await encryption.hashPassword(config.TEST_USER_PASSWORD);
 
-if (rebuild) {
-  db.exec('DROP TABLE IF EXISTS accounts');
-}
 
 const schema = `
+  DROP TABLE IF EXISTS accounts;
+
   CREATE TABLE IF NOT EXISTS accounts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     email TEXT UNIQUE NOT NULL,
@@ -16,9 +19,10 @@ const schema = `
   );
 `;
 
-if (rebuild) {
+if (REBUILD) {
   db.exec(schema);
-  db.exec(
-    "INSERT INTO accounts (email, first_name, last_name, password_hash) VALUES ('admin@admin.org', 'John', 'Doe', '$2b$14$BaC6o17FG3xQ7Mgm2cUPGOLH.hW0GHt86HWbNPj0ciyEvf7KcO3r2');",
-  );
+  db.prepare(
+    `INSERT INTO accounts (email, first_name, last_name, password_hash)
+    VALUES (?, 'John', 'Doe', ?);`,
+  ).get(TEST_USER_EMAIL, TEST_USER_PASSWORD);
 }

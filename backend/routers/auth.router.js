@@ -2,9 +2,10 @@ import { Router } from 'express';
 import { StatusCodes } from 'http-status-codes';
 import authService from '../service/auth.service.js';
 import userService from '../service/user.service.js';
+import config from '../lib/config.js';
 import resend from '../lib/resend.js';
 
-const DISABLE_EMAIL = process.env.DISABLE_EMAIL ?? false;
+const DISABLE_EMAIL = config.DISABLE_EMAIL;
 
 const router = Router();
 
@@ -57,7 +58,6 @@ router.post('/api/auth/register', async (req, res) => {
   const publicUser = userService.toPublicUser(user);
 
   if (!DISABLE_EMAIL) {
-    console.log('sending email...');
     resend.sendConfirmation(publicUser.email, publicUser.firstName);
   }
   

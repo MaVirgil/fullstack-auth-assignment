@@ -1,11 +1,13 @@
 import './lib/env.js';
+import config from './lib/config.js';
+import './database/initDatabase.js';
 import path from 'node:path';
 import express from 'express';
 import session from 'express-session';
 import authRouter from './routers/auth.router.js';
 
-const PORT = Number(process.env.PORT) || 8080;
-const MODE = process.env.MODE || 'dev';
+const PORT = config.PORT;
+const MODE = config.MODE;
 const DIST_PATH = path.resolve(
   import.meta.dirname,
   '../frontend/dist',
@@ -18,7 +20,7 @@ app.use(express.static(DIST_PATH));
 
 app.use(
   session({
-    secret: process.env.SESSION_SECRET,
+    secret: config.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: { secure: MODE === 'prod' },

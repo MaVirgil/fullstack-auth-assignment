@@ -1,6 +1,7 @@
 import { Resend } from 'resend';
+import config from './config.js';
 
-const resend = new Resend(process.env.RESEND_KEY);
+const resend = new Resend(config.RESEND_KEY);
 
 async function sendConfirmation(to, firstName) {
   const html = `<h4>Hello ${firstName}!</h4>
