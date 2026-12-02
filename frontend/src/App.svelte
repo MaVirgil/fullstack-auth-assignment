@@ -11,9 +11,11 @@
   onMount(() => {
     auth.init();
   });
+
+  const url = "";
 </script>
 
-<Router>
+<Router {url}>
   <ProtectedRoute path="/" redirectTo="/login">
     <FrontPage />
   </ProtectedRoute>
